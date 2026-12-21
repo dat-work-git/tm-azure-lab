@@ -1,0 +1,23 @@
+services:
+  tm-backend:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE before running docker compose}
+    env_file:
+      - ../.env.backend
+    environment:
+      APP_AVATAR_STORAGE_DIR: /app/avatars
+    ports:
+      - "127.0.0.1:19000:8080"
+    restart: unless-stopped
+    networks:
+      - service-net
+    volumes:
+      - type: bind
+        source: /opt/app/upload-avatar/v2
+        target: /app/avatars/v2
+        read_only: false
+        bind:
+          create_host_path: false
+
+networks:
+  service-net:
+    external: true

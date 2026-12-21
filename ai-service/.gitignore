@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.egg-info/
+
+# Scratch practice files
+authen.py
+controller.py
+middleware.py
+playground.py
+requestDTO.py
+responseDTO.py
+
+# Eval run reports
+evals/reports/
